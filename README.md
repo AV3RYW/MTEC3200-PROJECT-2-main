@@ -1,29 +1,99 @@
-# Welcome to your Expo app 👋
+# Diabetes Care Conversation Assistant
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Diabetes Care Conversation Assistant is a mobile app that helps adults with diabetes prepare for endocrinology appointments, capture relevant context, ask useful questions, and retain provider recommendations and follow-up tasks.
+
+For the complete MVP scope, screens, success criteria, and milestones, see [PRD.md](./PRD.md).
+
+## Problem
+
+People with diabetes often forget specific symptoms, glucose patterns, decisions, life events, and questions by the time of a healthcare appointment. They may feel interrogated when providers ask why readings were inconsistent or what happened on a particular day several weeks or months earlier.
+
+Managing diabetes also adds continuous attention to meals, activity, medication, symptoms, stress, and glucose information. This mental burden can contribute to burnout and make it difficult to explain the context behind diabetes data in a productive conversation.
+
+## Solution
+
+The app provides a guided way to:
+
+- Create and prepare for an upcoming appointment.
+- Record concerns, symptoms, medication or insulin issues, lifestyle challenges, and personal goals.
+- Generate a concise appointment summary and discussion questions.
+- Log daily context such as meals, activity, stress, symptoms, and optional photos.
+- Review saved entries through a calendar and log history.
+- Record provider recommendations and follow-up tasks after a visit.
+
+Generated questions are discussion prompts for the healthcare team, not medical advice or autonomous treatment recommendations.
+
+## Platform
+
+This MVP is a native mobile app built with Expo and React Native. The current configuration supports iOS, Android, and web from one Expo Router codebase.
+
+The app is designed mobile-first for use on a phone between appointments and during a clinical visit. It runs with Expo Go-compatible libraries and does not require custom native code.
+
+## Tech stack
+
+- Expo SDK 58
+- React Native 0.88.1
+- React 19.3.0
+- Expo Router 6.0.32 with typed routes
+- TypeScript 6.0.3
+- Expo UI and Expo modules
+- React Native Gesture Handler, Reanimated, Worklets, Safe Area Context, and Screens
+
+The PRD specifies Firebase Authentication and Firebase Firestore for future account and persistent-data features. They are not currently installed in this project.
 
 ## Get started
 
-1. Install dependencies
+1. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Start the Expo development server:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Open the app using one of the options shown in the Expo terminal:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   - [Expo Go](https://expo.dev/go) on a compatible physical device
+   - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
+   - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
+   - [Web browser](https://docs.expo.dev/workflow/web/)
+   - A [development build](https://docs.expo.dev/develop/development-builds/introduction/) if a native feature is later added
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Route files live in `src/app/`, reusable UI lives in `src/components/`, and shared constants and hooks live in `src/constants/` and `src/hooks/`.
+
+## How to run the app
+
+Run the app for all supported platforms:
+
+```bash
+npx expo start --tunnel
+```
+
+Run a specific platform:
+
+```bash
+npx expo start --android
+npx expo start --ios
+npx expo start --web
+```
+
+Use Expo-compatible package installation:
+
+```bash
+npx expo install <package>
+npx expo install --fix
+```
+
+For project linting and type checking:
+
+```bash
+npx expo lint
+npx tsc --noEmit
+```
 
 ## Get a fresh project
 
